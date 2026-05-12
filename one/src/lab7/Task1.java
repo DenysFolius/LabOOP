@@ -50,6 +50,9 @@ class Car {
     
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
+
+    public int getYear() { return year; }
+    public void setYear(int year) { this.year = year; }
 }
 
 // Клас Helper
@@ -58,14 +61,12 @@ class Helper {
     public static void dispatchCar(ArrayList<Car> cars) {
         if (cars.isEmpty()) return;
         
-        // Вибираємо рандомний елемент з масиву
         int randomIndex = new Random().nextInt(cars.size());
         Car selectedCar = cars.get(randomIndex);
         
         System.out.println("Автомобіль марки " + selectedCar.getBrand() + 
                            " з водієм " + selectedCar.getDriver().getName() + " виїхав за вами");
         
-        // Передаємо автомобіль у наступний метод
         driverArrived(selectedCar);
     }
 
